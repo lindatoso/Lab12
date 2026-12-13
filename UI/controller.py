@@ -60,4 +60,5 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
-
+    def handle_cammino_minimo(self, e):
+        self._model.get_cammino_minimo(self._view.txt_soglia.value)
