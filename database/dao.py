@@ -7,6 +7,8 @@ class DAO:
     Implementare tutte le funzioni necessarie a interrogare il database.
     """
     # TODO
+
+    # -- FUNZIONE PER LEGGERE TUTTI I MAGAZZINI --
     @staticmethod
     def read_all_magazzini():
 
@@ -21,8 +23,12 @@ class DAO:
             magazzino = Magazzino(**row)
             result.append(magazzino)
 
+        cnx.close()
+        cursor.close()
+
         return result
 
+    # -- FUNZIONE PER LEGGERE TUTTE LE ROTTE PRIMA DI UN CERTO ANNO --
     @staticmethod
     def read_rotte_per_year(soglia):
 
@@ -37,5 +43,8 @@ class DAO:
         for row in cursor:
             rotta = Rotta(**row)
             result.append(rotta)
+
+        cnx.close()
+        cursor.close()
 
         return result

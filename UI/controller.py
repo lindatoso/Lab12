@@ -60,9 +60,23 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
+
     def handle_cammino_minimo(self, e):
-        cammino = self._model.get_cammino_minimo(self._view.txt_soglia.value)
+        # pulisco la list view
+        self._view.lista_visualizzazione_3.controls.clear()
+
+        # richiamo funzione del model passando il valore inserito nel textfield
+        cammino, peso = self._model.get_cammino_minimo(self._view.txt_soglia.value)
+
+        # clausola necessaria se utilizzato metodo nx - altrimenti superflua
         if len(cammino) >=2:
-            self._view.lista_visualizzazione_3.controls.append(cammino)
+            # contatore da 0 a lunghezza del cammino -1 (per key error)
+            for i in range(len(cammino)-1):
+                # aggiungere alla list view nodo in posizione i, nodo in posizione successiva e peso dell'arco
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{cammino[i]} --> {cammino[i+1]} [peso: {peso[i]:.2f}]"))
         else:
+            # se la lunghezza è minore di 2, vuol dire che rimane solo un cammino banale
             self._view.alert.show_alert("Nessun cammino trovato")
+
+        # aggiornamento di pagina
+        self._view.page.update()

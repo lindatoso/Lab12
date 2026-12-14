@@ -1,3 +1,8 @@
+# -- CLASSE MAGAZZINO --
+# inizializzazione dataclass
+# definizione metodi di stampa e rappresentazione
+# definizione metodo hash per id --> nodi del grafo
+
 from dataclasses import dataclass
 
 @dataclass

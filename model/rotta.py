@@ -1,6 +1,10 @@
+# -- CLASSE ROTTA --
+# inizializzazione dataclass
+# definizione metodi di stampa e rappresentazione
+# definizione metodo hash per id (non serve in questo caso specifico)
+
 from dataclasses import dataclass
 from datetime import time
-
 
 @dataclass
 class Rotta:
