@@ -78,9 +78,6 @@ class Model:
 
     def get_cammino_minimo(self, soglia):
 
-        G_filtrato = nx.subgraph_view(self.G, filter_edge = lambda u, v : self.G.edges[u,v]['peso']> soglia)
+        G_filtrato = nx.subgraph_view(self.G, filter_edge = lambda u, v : self.G.edges[u,v]['peso']> float(soglia))
         cammino = nx.shortest_path(G_filtrato, weight = 'peso')
-        if len(list(cammino)) >=2:
-            return list(cammino)
-        else:
-            return None
+        return list(cammino)
